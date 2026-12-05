@@ -57,13 +57,17 @@
       .inbox {
         position: relative;
         display: flex;
-        align-items: center;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
         min-width: 0;
-        padding: 0 1.6rem 0 0.4rem;
+        min-height: 100vh;
+        box-sizing: border-box;
+        padding: 42vh 1.6rem 3rem 0.4rem;
       }
       .help {
         position: absolute;
-        top: 26%;
+        top: 22%;
         left: 0.4rem;
         z-index: 2;
         margin: 0;
@@ -228,7 +232,17 @@
         color: var(--muted);
         font-size: 0.92rem;
       }
-      .live { width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; overflow-wrap: anywhere; }
+      .live {
+        width: 100%;
+        min-width: 0;
+        max-height: 52vh;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        overflow: auto;
+        overflow-wrap: anywhere;
+        scrollbar-color: #2a2a2a transparent;
+      }
       .live[hidden] { display: none; }
       .address {
         margin: 0;
@@ -285,8 +299,9 @@
       article pre { margin: 0; white-space: pre-wrap; font: inherit; line-height: 1.55; }
       @media (max-width: 860px) {
         .stage { grid-template-columns: 1fr; }
-        .inbox { display: block; padding: 0 1.2rem 2.5rem; }
+        .inbox { display: block; min-height: 0; padding: 0 1.2rem 2.5rem; }
         .help { position: static; text-align: left; margin: 0 0 1.4rem; }
+        .live { max-height: none; overflow: visible; }
         .mark { height: 42vh; min-height: 0; order: -1; }
         .mark::after { background: linear-gradient(180deg, transparent 72%, var(--bg)); }
         .copy { padding: 1.6rem 1.2rem 3rem; }
