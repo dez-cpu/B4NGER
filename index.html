@@ -511,22 +511,72 @@
           };
         });
       }
+      function decodeQuotedPrintable(input) {
+        const text = String(input || "").replace(/=\r?\n/g, "");
+        const bytes = [];
+        for (let i = 0; i < text.length; i++) {
+          if (text[i] === "=" && /^[0-9A-Fa-f]{2}/.test(text.slice(i + 1, i + 3))) {
+            bytes.push(parseInt(text.slice(i + 1, i + 3), 16));
+            i += 2;
+          } else {
+            bytes.push(text.charCodeAt(i) & 255);
+          }
+        }
+        try { return new TextDecoder("utf-8").decode(new Uint8Array(bytes)); }
+        catch { return text; }
+      }
+      function decodeBody(head, body) {
+        if (/base64/i.test(head)) {
+          try {
+            const bin = atob(body.replace(/\s/g, ""));
+            const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+            return new TextDecoder("utf-8").decode(bytes);
+          } catch { return body; }
+        }
+        if (/quoted-printable/i.test(head)) return decodeQuotedPrintable(body);
+        return decodeQuotedPrintable(body);
+      }
+      function htmlToText(html) {
+        return String(html || "")
+          .replace(/<style[\s\S]*?<\/style>/gi, "\n")
+          .replace(/<script[\s\S]*?<\/script>/gi, "\n")
+          .replace(/<head[\s\S]*?<\/head>/gi, "\n")
+          .replace(/<br\s*\/?>/gi, "\n")
+          .replace(/<\/(p|div|tr|h1|h2|h3|li|td)>/gi, "\n")
+          .replace(/<[^>]+>/g, " ")
+          .replace(/\u0026nbsp;/gi, " ")
+          .replace(/\u0026amp;/gi, "&")
+          .replace(/\u0026lt;/gi, "<")
+          .replace(/\u0026gt;/gi, ">")
+          .replace(/\u0026#(\d+);/g, function (_, n) { return String.fromCharCode(Number(n)); })
+          .replace(/[ \t]+\n/g, "\n")
+          .replace(/[ \t]{2,}/g, " ")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
+      }
       function plain(raw) {
-        const text = String(raw || "");
-        const boundary = (text.match(/--([A-Za-z0-9'()+_,.\/:=?-]{8,})/) || [])[1];
-        if (!boundary) return text.trim();
+        const text = String(raw || "").replace(/\r/g, "").replace(/\n[ \t]+/g, " ");
+        let boundary = (text.match(/boundary="?([^";\s]+)"?/i) || [])[1];
+        if (!boundary) {
+          const found = text.match(/(?:^|\n)--([A-Za-z0-9_=+.,/:?-]{8,})/);
+          boundary = found && found[1];
+        }
+        if (!boundary) return (/<[a-z!/]/i.test(text) ? htmlToText(decodeQuotedPrintable(text)) : decodeQuotedPrintable(text)).trim();
         const parts = text.split("--" + boundary);
         let plainText = "";
         let html = "";
         for (const part of parts) {
-          const chunks = part.split(/\r?\n\r?\n/);
+          const chunks = part.split(/\n\n/);
           const head = chunks[0] || "";
-          const body = chunks.slice(1).join("\n\n").replace(/\r/g, "").trim();
+          const body = decodeBody(head, chunks.slice(1).join("\n\n").trim());
           if (!body || body === "--") continue;
           if (/text\/plain/i.test(head) && !plainText) plainText = body;
-          else if (/text\/html/i.test(head) && !html) html = body.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+          else if (/text\/html/i.test(head) && !html) html = body;
         }
-        return (plainText || html || text).trim();
+        const cleaned = html ? htmlToText(html) : "";
+        if (plainText && !/<style|@[a-z-]+\s*\{|#outlook/i.test(plainText)) return plainText.trim();
+        if (cleaned) return cleaned;
+        return htmlToText(decodeQuotedPrintable(text));
       }
       function escapeHtml(value) {
         return String(value).replace(/[&<>"]/g, function (ch) {
