@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>B4NGER secured mail</title>
+    <meta name="description" content="A personal temporary mail project. Quick, ad-free, and reliable, with unlimited use. Not a large-scale service." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://b4nger.com/" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="B4NGER secured mail" />
+    <meta property="og:description" content="A personal temporary mail project. Quick, ad-free, and reliable, with unlimited use. Not a large-scale service." />
+    <meta property="og:url" content="https://b4nger.com/" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="B4NGER secured mail" />
+    <meta name="twitter:description" content="A personal temporary mail project. Quick, ad-free, and reliable, with unlimited use. Not a large-scale service." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "B4NGER",
+        "url": "https://b4nger.com/",
+        "applicationCategory": "UtilitiesApplication",
+        "description": "A personal temporary mail project. Quick, ad-free, and reliable, with unlimited use. Not a large-scale service.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@500&family=Unbounded:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #070708;
+        --ink: #f3f1ea;
+        --muted: #8d8a84;
+        --line: rgba(243, 241, 234, 0.14);
+        --red: #ff2d2d;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; background: var(--bg); color: var(--ink); }
+      body {
+        min-height: 100vh;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+      }
+      .stage {
+        display: grid;
+        grid-template-columns: max-content minmax(14rem, 1fr) minmax(220px, 32vw);
+        min-height: 100vh;
+      }
+      .copy {
+        padding: 4vh 2.2rem 2rem 4.5vw;
+      }
+      .inbox {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        padding: 0 1.6rem 0 0.4rem;
+      }
+      .help {
+        position: absolute;
+        top: 26%;
+        left: 0.4rem;
+        z-index: 2;
+        margin: 0;
+        text-align: left;
+      }
+      .the {
+        margin: 0 0 0.45rem;
+        color: #b11218;
+        font-family: Unbounded, sans-serif;
+        font-weight: 500;
+        font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+      h1 {
+        margin: 0;
+        font-family: Unbounded, sans-serif;
+        font-weight: 700;
+        font-size: clamp(3.4rem, 8vw, 6.4rem);
+        letter-spacing: -0.06em;
+        line-height: 0.84;
+      }
+      .lockup { width: max-content; max-width: 100%; }
+      .sub {
+        margin: 0.55rem 0 0;
+        text-align: right;
+        color: #b11218;
+        font-family: Unbounded, sans-serif;
+        font-weight: 500;
+        font-size: clamp(1.25rem, 2.6vw, 1.85rem);
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+      .fine {
+        margin: 1rem 0 0;
+        max-width: 28rem;
+        color: var(--muted);
+        font-family: Outfit, sans-serif;
+        font-size: 0.9rem;
+        font-weight: 500;
+        letter-spacing: 0;
+        line-height: 1.45;
+      }
+      .pick-label {
+        margin: 1.6rem 0 0;
+        color: var(--ink);
+        font-family: Outfit, sans-serif;
+        font-size: 1.15rem;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+      .name-label { margin-top: 1.1rem; margin-bottom: 0.15rem; }
+      .turnstile { margin-top: 0.8rem; min-height: 65px; }
+      .mark {
+        margin: 0;
+        position: relative;
+        overflow: hidden;
+        background: #050505;
+        min-height: 100vh;
+      }
+      .mark img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 70% center;
+        display: block;
+      }
+      .mark::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, var(--bg) 0%, transparent 16%);
+        pointer-events: none;
+      }
+      .domains { display: grid; margin-top: 0.7rem; border-top: 1px solid var(--line); }
+      .pick {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        width: 100%;
+        min-height: 3rem;
+        padding: 0.4rem 0;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        background: transparent;
+        color: var(--muted);
+        text-align: left;
+      }
+      .pick img { width: 2.4rem; height: 2.4rem; object-fit: cover; flex: none; filter: grayscale(0.4); }
+      .pick.on {
+        color: var(--ink);
+        box-shadow: inset 3px 0 0 var(--red);
+      }
+      .pick.on img { filter: none; }
+      form { display: flex; gap: 0.6rem; margin-top: 0.7rem; }
+      input, button { font: inherit; color: inherit; }
+      button { cursor: pointer; }
+      input, .solid, .ghost { height: 3.1rem; border-radius: 0; }
+      input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        background: transparent;
+        padding: 0;
+        outline: none;
+      }
+      input:focus { border-bottom-color: var(--ink); }
+      .solid, .ghost {
+        border: 0;
+        padding: 0 1.1rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .solid { background: var(--ink); color: #111; }
+      .solid:hover { background: var(--red); color: #fff; }
+      .ghost { border: 1px solid var(--line); background: transparent; color: var(--ink); }
+      .ghost:hover { border-color: var(--ink); }
+      .help p {
+        margin: 0 0 0.55rem;
+        color: #5e5c58;
+        font-family: Outfit, sans-serif;
+        font-size: 0.84rem;
+        font-weight: 500;
+      }
+      .discord {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        height: 2.7rem;
+        padding: 0 0.95rem;
+        border: 1px solid rgba(243, 241, 234, 0.1);
+        background: transparent;
+        color: #6a6762;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+      .discord svg { width: 1rem; height: 1rem; fill: currentColor; }
+      .discord:hover { border-color: var(--red); color: var(--red); }
+      .links { display: flex; align-items: center; gap: 0.45rem; }
+      .source {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        height: 2.7rem;
+        padding: 0 0.85rem;
+        border: 1px solid rgba(243, 241, 234, 0.1);
+        color: #6a6762;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+      }
+      .source svg { width: 1.05rem; height: 1.05rem; fill: currentColor; }
+      .source:hover { border-color: var(--red); color: var(--red); }
+      .preview {
+        min-height: 1.2rem;
+        margin: 0.45rem 0 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .live { width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; overflow-wrap: anywhere; }
+      .live[hidden] { display: none; }
+      .address {
+        margin: 0;
+        max-width: 100%;
+        font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+      .duration small {
+        display: block;
+        margin-bottom: 0.25rem;
+        color: var(--muted);
+        font-size: 0.68rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+      }
+      .duration strong {
+        font-family: Unbounded, sans-serif;
+        font-size: 1.8rem;
+        font-weight: 500;
+        color: var(--red);
+      }
+      .actions { display: flex; gap: 0.45rem; }
+      .list { margin-top: 1.2rem; }
+      .empty, .meta { color: var(--muted); }
+      .letter {
+        width: 100%;
+        display: flex;
+        gap: 0.8rem;
+        padding: 0.85rem 0;
+        border: 0;
+        border-top: 1px solid var(--line);
+        background: transparent;
+        text-align: left;
+      }
+      .dot {
+        width: 0.4rem;
+        height: 0.4rem;
+        margin-top: 0.4rem;
+        background: var(--red);
+        flex: none;
+      }
+      .dot.read { background: #333; }
+      .subject { display: block; color: var(--muted); }
+      article h2 { margin: 0.3rem 0 0.7rem; font-family: Unbounded, sans-serif; font-size: 1.2rem; font-weight: 500; }
+      article pre { margin: 0; white-space: pre-wrap; font: inherit; line-height: 1.55; }
+      @media (max-width: 860px) {
+        .stage { grid-template-columns: 1fr; }
+        .inbox { display: block; padding: 0 1.2rem 2.5rem; }
+        .help { position: static; text-align: left; margin: 0 0 1.4rem; }
+        .mark { height: 42vh; min-height: 0; order: -1; }
+        .mark::after { background: linear-gradient(180deg, transparent 72%, var(--bg)); }
+        .copy { padding: 1.6rem 1.2rem 3rem; }
+        form { flex-direction: column; }
+        .solid { width: 100%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <section class="copy">
+        <div class="lockup">
+          <h1>B4NGER</h1>
+          <p class="sub">temporary mail</p>
+        </div>
+        <p class="pick-label">Pick a domain!</p>
+        <div class="domains" id="domains">
+          <button class="pick on" type="button" data-domain="spaceglide.net">
+            <img src="spaceglide.jpg" alt="" />
+            <span>spaceglide.net</span>
+          </button>
+          <button class="pick" type="button" data-domain="kassakitty.com">
+            <img src="kassakitty.jpg" alt="" />
+            <span>kassakitty.com</span>
+          </button>
+          <button class="pick" type="button" data-domain="janna1v9.com">
+            <img src="janna1v9.jpg" alt="" />
+            <span>janna1v9.com</span>
+          </button>
+        </div>
+        <p class="pick-label name-label">Pick a name!</p>
+        <form id="form">
+          <input id="custom" placeholder="name" autocomplete="off" spellcheck="false" maxlength="40" />
+          <button class="solid" type="submit">Create</button>
+        </form>
+        <div id="turnstile" class="turnstile"></div>
+        <p class="preview" id="preview"></p>
+        <p class="note" id="note"></p>
+        <p class="fine">Your browser stores a private key that keeps the address reserved for one hour. When the hour ends, the address and every message are permanently deleted from the database. Nothing is kept. To open a previous address, type its name again and press Create.</p>
+      </section>
+      <section class="inbox">
+        <div class="help">
+          <p>Need help, or have a special request?</p>
+          <div class="links">
+            <a class="discord" href="https://discord.com/users/461649287961509899" target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.27 5.33A16.4 16.4 0 0 0 15.18 4l-.36.7a15.2 15.2 0 0 1 3.82 1.16 16.3 16.3 0 0 0-12.28 0A12.2 12.2 0 0 1 9.18 4.7L8.82 4a16.4 16.4 0 0 0-4.1 1.33C2.3 9.02 1.52 12.63 1.82 16.2A16.6 16.6 0 0 0 6.7 18.7l.82-1.12a11 11 0 0 1-1.3-.62l.32-.24a12.2 12.2 0 0 0 10.92 0l.32.24c-.4.24-.84.45-1.3.62l.82 1.12a16.6 16.6 0 0 0 4.88-2.5c.38-4.08-.64-7.66-2.91-10.87ZM8.82 14.55c-.96 0-1.74-.88-1.74-1.96s.76-1.96 1.74-1.96 1.76.88 1.76 1.96-.78 1.96-1.76 1.96Zm6.36 0c-.96 0-1.74-.88-1.74-1.96s.76-1.96 1.74-1.96 1.76.88 1.76 1.96-.78 1.96-1.76 1.96Z"/></svg>
+              Add on Discord
+            </a>
+            <a class="source" href="https://github.com/dez-cpu/B4NGER/blob/main/b4nger-worker.js" target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              See the code
+            </a>
+          </div>
+        </div>
+        <section class="live" id="live" hidden>
+          <p class="address" id="address"></p>
+          <div class="meta-row">
+            <div class="duration">
+              <small>Duration</small>
+              <strong id="left">60:00</strong>
+            </div>
+            <div class="actions">
+              <button class="ghost" id="copy" type="button">Copy</button>
+              <button class="ghost" id="refresh" type="button">Refresh</button>
+            </div>
+          </div>
+          <section class="list" id="list"></section>
+        </section>
+      </section>
+      <figure class="mark">
+        <img src="side.jpg" alt="" />
+      </figure>
+    </main>
+    <script>
+      window.onTurnstile = function () { window.__turnstileReady = true; };
+    </script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstile" async defer></script>
+    <script>
+      const API = "https://b4nger-in.dez-635.workers.dev";
+      const SITEKEY = "0x4AAAAAAGhGyxR8BbhHhmeU";
+      let widgetId = null;
+      function mountTurnstile() {
+        if (!window.turnstile || widgetId !== null) return;
+        widgetId = turnstile.render("#turnstile", { sitekey: SITEKEY, theme: "dark" });
+      }
+      window.onTurnstile = function () {
+        window.__turnstileReady = true;
+        mountTurnstile();
+      };
+      if (window.__turnstileReady) mountTurnstile();
+      let domain = "spaceglide.net";
+      const HOUR = 60 * 60 * 1000;
+      const KEY = "b4nger-html";
+      const RESERVED = new Set(["dez", "abuse", "postmaster"]);
+      const $ = (id) => document.getElementById(id);
+      let letters = [];
+      let openId = null;
+      let read = new Set();
+
+      function loadStore() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+          if (!saved) return { current: "", boxes: {} };
+          if (saved.boxes) return { current: saved.current || "", boxes: saved.boxes };
+          if (saved.local && saved.expiresAt > Date.now()) {
+            const addr = saved.local + "@" + saved.domain;
+            return { current: addr, boxes: { [addr]: saved } };
+          }
+        } catch {}
+        return { current: "", boxes: {} };
+      }
+      let store = loadStore();
+      function kept(entry) {
+        return entry && entry.token && entry.expiresAt > Date.now() ? entry : null;
+      }
+      let box = kept(store.boxes[store.current]);
+      function mark(name) {
+        domain = name;
+        document.querySelectorAll(".pick").forEach((el) => el.classList.toggle("on", el.dataset.domain === name));
+        const note = $("note");
+        if (note) note.textContent = "";
+        showPreview();
+      }
+      function showPreview() {
+        const field = $("custom");
+        const line = $("preview");
+        if (!field || !line) return;
+        const raw = field.value.trim().toLowerCase();
+        line.textContent = raw ? raw + "@" + domain : "";
+      }
+      function save(next) {
+        const addr = next.local + "@" + next.domain;
+        store.boxes[addr] = next;
+        store.current = addr;
+        box = next;
+        localStorage.setItem(KEY, JSON.stringify(store));
+        openId = null;
+        letters = [];
+        render();
+        pull();
+      }
+      function address() {
+        return box.local + "@" + (box.domain || "b4nger.com");
+      }
+      function valid(raw) {
+        const value = raw.trim().toLowerCase();
+        if (!value) return "Type a name.";
+        if (RESERVED.has(value)) return "That name is reserved.";
+        if (!/^[a-z0-9](?:[a-z0-9._-]{0,38}[a-z0-9])?$/.test(value) || value.length < 2) {
+          return "Letters, numbers, dots, and hyphens only.";
+        }
+        return "";
+      }
+      function clock(ms) {
+        const total = Math.max(0, Math.ceil(ms / 1000));
+        const m = Math.floor(total / 60);
+        const s = total % 60;
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+      function ago(ts) {
+        const s = Math.max(0, Math.round((Date.now() - ts) / 1000));
+        if (s < 10) return "now";
+        if (s < 60) return s + "s";
+        const m = Math.round(s / 60);
+        if (m < 60) return m + "m";
+        return Math.round(m / 60) + "h";
+      }
+      function render() {
+        const live = $("live");
+        if (!box) {
+          live.hidden = true;
+          return;
+        }
+        live.hidden = false;
+        const left = box.expiresAt - Date.now();
+        $("left").textContent = left > 0 ? clock(left) : "00:00";
+        $("address").textContent = address();
+        const list = $("list");
+        if (left <= 0) {
+          list.innerHTML = '<p class="empty">This box has expired. Open another name.</p>';
+          return;
+        }
+        if (!letters.length) {
+          list.innerHTML = '<p class="empty">No mail</p>';
+          return;
+        }
+        const opened = letters.find((letter) => letter.id === openId);
+        list.innerHTML = letters.map((letter) => (
+          '<button class="letter' + (letter.id === openId ? " on" : "") + '" data-id="' + letter.id + '">' +
+            '<span class="dot' + (read.has(letter.id) ? " read" : "") + '"></span>' +
+            '<span><b>' + escapeHtml(letter.sender.split("@")[0] || letter.sender) + '</b>' +
+            '<span class="subject">' + escapeHtml(letter.subject || "(no subject)") + " · " + ago(letter.received_at) + "</span></span>" +
+          "</button>"
+        )).join("") + (opened
+          ? '<article><p class="meta">' + escapeHtml(opened.sender) + "</p><h2>" +
+            escapeHtml(opened.subject || "(no subject)") + "</h2><pre>" +
+            escapeHtml(plain(opened.body || "")) + "</pre></article>"
+          : "");
+        list.querySelectorAll(".letter").forEach((button) => {
+          button.onclick = () => {
+            openId = button.dataset.id;
+            read.add(openId);
+            render();
+          };
+        });
+      }
+      function plain(raw) {
+        const text = String(raw || "");
+        const boundary = (text.match(/--([A-Za-z0-9'()+_,.\/:=?-]{8,})/) || [])[1];
+        if (!boundary) return text.trim();
+        const parts = text.split("--" + boundary);
+        let plainText = "";
+        let html = "";
+        for (const part of parts) {
+          const chunks = part.split(/\r?\n\r?\n/);
+          const head = chunks[0] || "";
+          const body = chunks.slice(1).join("\n\n").replace(/\r/g, "").trim();
+          if (!body || body === "--") continue;
+          if (/text\/plain/i.test(head) && !plainText) plainText = body;
+          else if (/text\/html/i.test(head) && !html) html = body.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+        }
+        return (plainText || html || text).trim();
+      }
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"]/g, function (ch) {
+          if (ch === "&") return "\u0026amp;";
+          if (ch === "<") return "\u0026lt;";
+          if (ch === ">") return "\u0026gt;";
+          return "\u0026quot;";
+        });
+      }
+      async function claim(addr) {
+        const captcha = widgetId !== null && window.turnstile ? turnstile.getResponse(widgetId) : "";
+        if (!captcha) {
+          const error = new Error("captcha");
+          error.code = "captcha";
+          throw error;
+        }
+        const response = await fetch(API + "/claim", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ address: addr, token: captcha }),
+        });
+        if (window.turnstile && widgetId !== null) turnstile.reset(widgetId);
+        if (response.status === 409) return null;
+        if (response.status === 401) {
+          const error = new Error("captcha");
+          error.code = "captcha";
+          throw error;
+        }
+        if (!response.ok) throw new Error("claim");
+        const data = await response.json();
+        if (!data.token) throw new Error("claim");
+        return data;
+      }
+      async function pull() {
+        if (!box || !box.token || Date.now() >= box.expiresAt) {
+          render();
+          return;
+        }
+        try {
+          const response = await fetch(API + "/inbox?address=" + encodeURIComponent(address()) + "&token=" + encodeURIComponent(box.token));
+          if (response.status === 403) {
+            box = null;
+            localStorage.removeItem(KEY);
+            letters = [];
+            $("note").textContent = "That name is reserved by someone else.";
+            render();
+            return;
+          }
+          if (!response.ok) throw new Error("inbox");
+          const data = await response.json();
+          letters = data.letters || [];
+          $("note").textContent = "";
+        } catch {
+          $("note").textContent = "Could not reach the inbox.";
+        }
+        render();
+      }
+      $("copy").onclick = async () => {
+        if (!box) return;
+        try {
+          await navigator.clipboard.writeText(address());
+          $("copy").textContent = "Copied";
+          setTimeout(() => { $("copy").textContent = "Copy"; }, 1400);
+        } catch {
+          $("note").textContent = "Copy it from the address.";
+        }
+      };
+      $("refresh").onclick = () => pull();
+      $("form").onsubmit = async (event) => {
+        event.preventDefault();
+        const raw = $("custom").value.trim().toLowerCase();
+        const error = valid(raw);
+        $("note").textContent = error;
+        if (error) return;
+        const addr = raw + "@" + domain;
+        const mine = kept(store.boxes[addr]);
+        if (mine) {
+          $("custom").value = "";
+          $("note").textContent = "";
+          save(mine);
+          return;
+        }
+        try {
+          const held = await claim(raw + "@" + domain);
+          if (!held) {
+            $("note").textContent = addr + " is taken for this hour.";
+            return;
+          }
+          $("custom").value = "";
+          save({
+            local: raw,
+            custom: true,
+            domain: domain,
+            token: held.token,
+            createdAt: Date.now(),
+            expiresAt: held.expiresAt,
+          });
+        } catch (err) {
+          $("note").textContent = err && err.code === "captcha"
+            ? "Confirm you are human."
+            : "Could not reserve that name.";
+        }
+      };
+      document.querySelectorAll(".pick").forEach((button) => {
+        button.onclick = () => mark(button.dataset.domain);
+      });
+      $("custom").addEventListener("input", () => {
+        $("note").textContent = "";
+        showPreview();
+      });
+      async function boot() {
+        if (box && box.domain) mark(box.domain);
+        render();
+        pull();
+      }
+      boot();
+      mountTurnstile();
+      setInterval(() => {
+        if (box) render();
+        pull();
+      }, 4000);
+    </script>
+  </body>
+</html>
