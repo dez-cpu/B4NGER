@@ -270,6 +270,7 @@
         letter-spacing: 0.22em;
         text-transform: uppercase;
       }
+      .guide .kicker.later { margin-top: 2.4rem; }
       .guide h2 {
         margin: 0 0 0.9rem;
         font-family: Unbounded, sans-serif;
@@ -425,23 +426,7 @@
         </section>
         <article class="guide" id="guide">
           <div class="guide-top"><button class="source" id="guide-close" type="button">Close</button></div>
-          <p class="kicker">A personal tool</p>
           <h2>How this works</h2>
-          <p>I built this so I could receive a code without giving away my real address. I left it open because other people need the same thing. It is not a company, and it is not a large service.</p>
-          <p>I put the site and the worker on GitHub for full transparency. You can read how an address is reserved and how the mail is deleted. Nothing about how this works is hidden.</p>
-          <h3>Why this tool?</h3>
-          <p>Most temp mail on the internet hands you a random address. Anyone who knows it can open the inbox. Ads pay for the page, and you cannot check whether the mail is actually deleted.</p>
-          <h3>But this tool</h3>
-          <ul>
-            <li>You choose the name. It is not a random string.</li>
-            <li>The address is reserved for one hour. Someone else cannot take it, and cannot read it.</li>
-            <li>Your browser keeps a private key. The address alone does not open the inbox.</li>
-            <li>When the hour ends, the address, the key, and every message are deleted from the database.</li>
-            <li>No account, no signup, no ads, and no analytics on the page.</li>
-            <li>The page and the worker are public, so the deletion is code you can read, not a promise.</li>
-            <li>A human check stops a script from taking every name.</li>
-            <li>You can receive mail. You cannot send it.</li>
-          </ul>
           <h3>Use it</h3>
           <ul>
             <li>Select a domain, type a name, press Create.</li>
@@ -463,6 +448,23 @@
           </ul>
           <h3>What this is not</h3>
           <p>The message is not encrypted end to end. It arrives here so you can read it, and then it is deleted. Cloudflare hosts the page, so it can see that a connection happened. That is not the same as the site tracking you.</p>
+          <p class="kicker later">A personal tool</p>
+          <h2>Why I built this</h2>
+          <p>I built this because I did not trust the other temp mail sites. I wanted a code without giving away my real address, and I wanted the inbox and the deletion under my own control. I left it open because other people need the same thing. It is not a company, and it is not a large service.</p>
+          <p>I put the site and the worker on GitHub for full transparency. You can read how an address is reserved and how the mail is deleted. Nothing about how this works is hidden.</p>
+          <h3>Why this tool?</h3>
+          <p>Most temp mail on the internet hands you a random address. Anyone who knows it can open the inbox. Ads pay for the page, and you cannot check whether the mail is actually deleted.</p>
+          <h3>But this tool</h3>
+          <ul>
+            <li>You choose the name. It is not a random string.</li>
+            <li>The address is reserved for one hour. Someone else cannot take it, and cannot read it.</li>
+            <li>Your browser keeps a private key. The address alone does not open the inbox.</li>
+            <li>When the hour ends, the address, the key, and every message are deleted from the database.</li>
+            <li>No account, no signup, no ads, and no analytics on the page.</li>
+            <li>The page and the worker are public, so the deletion is code you can read, not a promise.</li>
+            <li>A human check stops a script from taking every name.</li>
+            <li>You can receive mail. You cannot send it.</li>
+          </ul>
         </article>
       </section>
       <figure class="mark">
