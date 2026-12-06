@@ -220,10 +220,15 @@
         height: 2.7rem;
         padding: 0 0.85rem;
         border: 1px solid rgba(243, 241, 234, 0.1);
+        background: transparent;
         color: #6a6762;
+        font-family: inherit;
         font-size: 0.72rem;
         letter-spacing: 0.08em;
+        white-space: nowrap;
         text-decoration: none;
+        appearance: none;
+        cursor: pointer;
       }
       .source svg { width: 1.05rem; height: 1.05rem; fill: currentColor; }
       .source:hover { border-color: var(--red); color: var(--red); }
@@ -244,7 +249,50 @@
         overflow-wrap: anywhere;
         scrollbar-color: #2a2a2a transparent;
       }
-      .live[hidden] { display: none; }
+      .inbox.show-guide { padding: 0; }
+      .inbox.show-guide .help,
+      .inbox.show-guide .live { display: none !important; }
+      .guide {
+        display: none;
+        width: 100%;
+        max-height: 100vh;
+        overflow: auto;
+        box-sizing: border-box;
+        padding: 7vh 1.5rem 3rem 0.5rem;
+        scrollbar-color: #2a2a2a transparent;
+      }
+      .inbox.show-guide .guide { display: block; }
+      .guide-top { display: flex; justify-content: flex-end; }
+      .guide .kicker {
+        margin: 0 0 0.45rem;
+        color: var(--red);
+        font-size: 0.68rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+      .guide h2 {
+        margin: 0 0 0.9rem;
+        font-family: Unbounded, sans-serif;
+        font-weight: 500;
+        font-size: clamp(1.7rem, 3vw, 2.3rem);
+        letter-spacing: -0.04em;
+      }
+      .guide h3 {
+        margin: 1.35rem 0 0.35rem;
+        font-family: Unbounded, sans-serif;
+        font-weight: 500;
+        font-size: 0.95rem;
+      }
+      .guide p, .guide li {
+        margin: 0 0 0.55rem;
+        color: #c8c4bc;
+        font-family: Outfit, sans-serif;
+        font-size: 0.95rem;
+        font-weight: 500;
+        line-height: 1.55;
+      }
+      .guide ul { margin: 0; padding-left: 1.1rem; }
+      #how.is-on { border-color: var(--red); color: var(--red); background: transparent; }
       .address {
         margin: 0;
         max-width: 100%;
@@ -350,6 +398,7 @@
         <div class="help">
           <p>Need help, or have a special request?</p>
           <div class="links">
+            <button class="source" id="how" type="button">How this works</button>
             <a class="source" href="https://github.com/dez-cpu/B4NGER" target="_blank" rel="noreferrer">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
               See the code
@@ -374,6 +423,46 @@
           </div>
           <section class="list" id="list"></section>
         </section>
+        <article class="guide" id="guide">
+          <div class="guide-top"><button class="source" id="guide-close" type="button">Close</button></div>
+          <p class="kicker">A personal tool</p>
+          <h2>How this works</h2>
+          <p>I built this so I could receive a code without giving away my real address. I left it open because other people need the same thing. It is not a company, and it is not a large service.</p>
+          <p>I put the site and the worker on GitHub for full transparency. You can read how an address is reserved and how the mail is deleted. Nothing about how this works is hidden.</p>
+          <h3>Why this tool?</h3>
+          <p>Most temp mail on the internet hands you a random address. Anyone who knows it can open the inbox. Ads pay for the page, and you cannot check whether the mail is actually deleted.</p>
+          <ul>
+            <li>You choose the name. It is not a random string.</li>
+            <li>The address is reserved for one hour. Someone else cannot take it, and cannot read it.</li>
+            <li>Your browser keeps a private key. The address alone does not open the inbox.</li>
+            <li>When the hour ends, the address, the key, and every message are deleted from the database.</li>
+            <li>No account, no signup, no ads, and no analytics on the page.</li>
+            <li>The page and the worker are public, so the deletion is code you can read, not a promise.</li>
+            <li>A human check stops a script from taking every name.</li>
+            <li>You can receive mail. You cannot send it.</li>
+          </ul>
+          <h3>Use it</h3>
+          <ul>
+            <li>Select a domain, type a name, press Create.</li>
+            <li>Confirm you are human, then copy the address.</li>
+            <li>The message shows up on this page. You cannot send mail from it.</li>
+            <li>The address is yours for one hour.</li>
+          </ul>
+          <h3>The key</h3>
+          <p>Your browser stores a private key. Only that browser can open the inbox. To come back to an address you already made, type the same name and press Create again. If you clear the site data, the key is gone and the address stays locked until the hour ends.</p>
+          <h3>What is deleted</h3>
+          <p>When the hour ends, the address, the key, and every message are deleted from the database. Nothing is kept. There is no account, no ad, and no analytics on the page.</p>
+          <h3>What is actually there</h3>
+          <ul>
+            <li>The page is HTTPS only.</li>
+            <li>index.html is the page. b4nger-worker.js receives the mail and deletes it.</li>
+            <li>A human check stops a script from taking every name.</li>
+            <li>HTML mail is turned into text, so a confirmation code is readable.</li>
+            <li>Knowing the address is not enough. Without the key, the inbox does not open.</li>
+          </ul>
+          <h3>What this is not</h3>
+          <p>The message is not encrypted end to end. It arrives here so you can read it, and then it is deleted. Cloudflare hosts the page, so it can see that a connection happened. That is not the same as the site tracking you.</p>
+        </article>
       </section>
       <figure class="mark">
         <img src="side.jpg" alt="" />
@@ -688,6 +777,14 @@
         $("note").textContent = "";
         showPreview();
       });
+      $("how").onclick = () => {
+        document.querySelector(".inbox").classList.toggle("show-guide");
+        $("how").classList.toggle("is-on");
+      };
+      $("guide-close").onclick = () => {
+        document.querySelector(".inbox").classList.remove("show-guide");
+        $("how").classList.remove("is-on");
+      };
       async function boot() {
         if (box && box.domain) mark(box.domain);
         render();
